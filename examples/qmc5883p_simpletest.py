@@ -28,6 +28,6 @@ print("-" * 40)
 while True:
     mag_x, mag_y, mag_z = sensor.magnetic
 
-    print(f"X:{mag_x:2.3f}, Y:{mag_y:2.3f}, Z:{mag_z:2.3f} G")
+    print(f"X:{mag_x:2.3f}, Y:{mag_y:2.3f}, Z:{mag_z:2.3f} µT")
 
     time.sleep(1)
