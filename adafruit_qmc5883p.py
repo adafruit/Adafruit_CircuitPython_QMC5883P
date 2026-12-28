@@ -160,13 +160,11 @@ class QMC5883P:
         # Unpack as signed 16-bit integers
         raw_x, raw_y, raw_z = struct.unpack("<hhh", buf)
 
-        # Get conversion factor based on current range
-        lsb_per_gauss = _LSB_PER_GAUSS[self._range]
-
-        # Convert to Gauss then to microteslas (1 Gauss = 100 uT)
-        x = raw_x / lsb_per_gauss
-        y = raw_y / lsb_per_gauss
-        z = raw_z / lsb_per_gauss
+        # One Gauss is 100 microteslas.
+        microteslas_per_count = 100.0 / _LSB_PER_GAUSS[self._range]
+        x = raw_x * microteslas_per_count
+        y = raw_y * microteslas_per_count
+        z = raw_z * microteslas_per_count
 
         return (x, y, z)
 
